@@ -1,4 +1,4 @@
-﻿name: Build and Push to Docker Hub
+﻿name: CI/CD Pipeline
 
 on:
   push:
@@ -8,7 +8,7 @@ jobs:
   build-and-push:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v3
 
       - name: Login to Docker Hub
@@ -17,9 +17,10 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: Build and push Docker image
+      - name: Build and Push Docker Image
         uses: docker/build-push-action@v4
         with:
           context: .
           push: true
-          tags: nivya15/my-static-site:latest
+          tags: nivya15/flask-todo-app:latest
+          
